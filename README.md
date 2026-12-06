@@ -12,3 +12,15 @@ A skincare, haircare, and cosmetics company sources from 5 suppliers, ships thro
 
 The goal is to find where the supply chain loses time and money, and to recommend which suppliers, carriers, and routes to prioritize or fix.
 ##
+## Dataset
+This project uses a publicly available dataset from kaggle by Harsh Signh
+
+Dataset:https://www.kaggle.com/datasets/harshsingh2209/supply-chain-analysis
+##
+## Exploratory Data
+The analysis included:
+
+- Checking for missing values
+- Reviewing data types
+- Exploring relationships between variables
+##

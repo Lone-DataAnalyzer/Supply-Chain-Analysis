@@ -24,3 +24,17 @@ The analysis included:
 - Reviewing data types
 - Exploring relationships between variables
 ##
+## Which suppliers have the highest average defect rate?
+The code and image below provide insight to which supplier has a high defect rate
+```sql
+SELECT Supplier_name,
+       ROUND(AVG(Defect_rates), 2) AS avg_defect_rate,
+       COUNT(*) AS products
+FROM supply_chain
+GROUP BY Supplier_name
+ORDER BY avg_defect_rate DESC;
+```
+<img width="346" height="132" alt="Highest defect rate per supplier" src="https://github.com/user-attachments/assets/517d3eb5-48d5-4e17-9792-fdd4ee5fdd62" />
+
+**Insight:** Supplier 5 has the highest defect rate (2.66%), so it's the first one to review.
+##

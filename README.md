@@ -38,3 +38,22 @@ ORDER BY avg_defect_rate DESC;
 
 **Insight:** Supplier 5 has the highest defect rate (2.66%), so it's the first one to review.
 ##
+### Which transportation modes are fast and cheap?
+```sql
+select  Transportation_modes, 
+	count(*) as total_products,
+	round(avg(shipping_times),2) as avg_ship_time,
+    round(avg(shipping_costs),2) as avg_ship_cost,
+	case
+		when avg(shipping_times) <= 5.55 and avg(shipping_costs) <= 5.75 then 'fast & cheap'
+        when avg(shipping_times) <= 5.55 and avg(shipping_costs) > 5.75 then 'fast & expensive'
+        when avg(shipping_times) > 5.55 and avg(shipping_costs) <= 5.75 then 'slow & cheap'
+        else 'slow & expensive'
+	end as time_cost_tier
+from sc_table
+group by Transportation_modes
+order by avg_ship_time;
+```
+<img width="627" height="110" alt="Shipping time and cost by transportation mode" src="https://github.com/user-attachments/assets/fae87b28-04e0-4f0b-a60a-f17629749899" />
+
+**Insight:** Road is the best balance, averaging 4.72 days at $5.54 per shipment. Air is nearly as fast but costs about $0.48 more per shipment, and Sea saves about $0.57 compared to Road but adds roughly 2.4 days. Use Road as the default and reserve Air for urgent orders.

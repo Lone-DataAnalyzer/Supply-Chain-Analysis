@@ -25,7 +25,6 @@ The analysis included:
 - Exploring relationships between variables
 ##
 ## Which suppliers have the highest average defect rate?
-The code and image below provide insight to which supplier has a high defect rate
 ```sql
 SELECT Supplier_name,
        ROUND(AVG(Defect_rates), 2) AS avg_defect_rate,
@@ -58,3 +57,38 @@ order by avg_ship_time;
 
 **Insight:** Road is the best balance, averaging 4.72 days at $5.54 per shipment. Air is nearly as fast but costs about $0.48 more per shipment, and Sea saves about $0.57 compared to Road but adds roughly 2.4 days. Use Road as the default and reserve Air for urgent orders.
 ##
+## Which product type earns the most revenue?
+```sql
+SELECT
+    product_type,
+    SUM(number_of_products_sold)                  AS total_units_sold,
+    ROUND(SUM(revenue_generated), 0)              AS total_revenue,
+    ROUND(100 * SUM(revenue_generated)
+          / SUM(SUM(revenue_generated)) OVER (), 1) AS pct_of_total_revenue
+FROM sc_table
+GROUP BY product_type
+ORDER BY total_revenue DESC;
+```
+<img width="517" height="101" alt="Total_revenue_of_units_sold_by_product_type" src="https://github.com/user-attachments/assets/32ed6cd4-d28c-42f2-b50e-cc0e145a1ea8" />
+
+**Insight:** Skincare generates the most revenue (about 42% of the total, $241,628) because it has the most products and the highest unit sales. Cosmetics has the fewest products but earns the most revenue per product, so it may be worth expanding.
+##
+## 
+```sql
+SELECT
+    supplier_name,
+    product_type,
+    ROUND(AVG(manufacturing_costs), 2) AS avg_mfg_cost,
+    ROUND(AVG(shipping_costs), 2)      AS avg_ship_cost,
+    ROUND(AVG(defect_rates), 2)        AS avg_defect_rate,
+    COUNT(*)                           AS total_products,
+    CASE
+        WHEN AVG(defect_rates) > 2.5 AND AVG(manufacturing_costs) > 50 THEN 'high cost & high risk'
+        WHEN AVG(defect_rates) > 2.5 THEN 'quality risk'
+        WHEN AVG(manufacturing_costs) > 50 THEN 'high cost'
+        ELSE 'optimal'
+    END AS supplier_risk_tier
+FROM sc_table
+GROUP BY supplier_name, product_type
+ORDER BY avg_mfg_cost DESC, avg_defect_rate DESC;
+```

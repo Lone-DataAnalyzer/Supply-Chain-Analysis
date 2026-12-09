@@ -4,4 +4,6 @@ Analyzed supply chain performance across suppliers, products, and locations to i
 <img width="788" height="443" alt="supply_chain_img" src="https://github.com/user-attachments/assets/017f64cf-fce9-4c7d-988b-5fa335e1e119" />
 
 ##
-**Tools used:** MySQL Workbench
+**Tools used:** MySQL Workbench, Microsoft Excel
+
+[Dataset used](https://www.kaggle.com/datasets/harshsingh2209/supply-chain-analysis)

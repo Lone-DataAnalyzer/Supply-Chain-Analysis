@@ -26,3 +26,19 @@ order by avg_lead_time desc;
 ```
 - Result
 <img width="325" height="131" alt="Screenshot 2026-12-09 190140" src="https://github.com/user-attachments/assets/8c296366-a7fe-4988-bd4f-7fbbd8a716ca" />
+
+## Which Suppliers Fail the Most Inspections?
+- code
+```mysql
+select Supplier_name,
+	count(*) as total_products,
+    sum(case when Inspection_results = 'Fail' then 1 else 0 end) as 'failed',
+    sum(case when Inspection_results = 'Pass' then 1 else 0 end) as 'passed',
+    sum(case when Inspection_results = 'Pending' then 1 else 0 end) as 'pending',
+    round(100 * sum(case when Inspection_results = 'Fail' then 1 else 0 end)/count(*),1) as 'fail_pct'
+from sc_table
+group by Supplier_name
+order by fail_pct desc;
+```
+- Result
+<img width="507" height="132" alt="Screenshot 2026-12-10 115640" src="https://github.com/user-attachments/assets/d371a637-52c8-4aee-be44-aae3982a5c33" />

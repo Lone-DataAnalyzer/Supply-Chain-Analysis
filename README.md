@@ -7,3 +7,6 @@ Analyzed supply chain performance across suppliers, products, and locations to i
 **Tools used:** MySQL Workbench, Microsoft Excel
 
 [Dataset used](https://www.kaggle.com/datasets/harshsingh2209/supply-chain-analysis)
+
+[SQL Analysis code](https://github.com/Lone-DataAnalyzer/Supply-Chain-Analysis/blob/main/Supply%20Chain%20SQL%20Code)
+##

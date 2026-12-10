@@ -42,3 +42,18 @@ order by fail_pct desc;
 ```
 - Result
 <img width="507" height="132" alt="Screenshot 2026-12-10 115640" src="https://github.com/user-attachments/assets/d371a637-52c8-4aee-be44-aae3982a5c33" />
+
+## Which Supplier Has the Highest Defect Rate?
+- code
+```mysql
+select Supplier_name,
+	count(*) as total_products,
+	Round(avg(Defect_rates),2) as avg_defect_rate
+from sc_table
+group by Supplier_name
+order by avg_defect_rate desc;
+```
+- Result
+<img width="376" height="130" alt="Screenshot 2026-12-10 123944" src="https://github.com/user-attachments/assets/75b5a8c4-51a5-4694-adfd-e41205ba8604" />
+
+

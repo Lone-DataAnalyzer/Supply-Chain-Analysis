@@ -27,7 +27,7 @@ order by avg_lead_time desc;
 - Result
 <img width="325" height="131" alt="Screenshot 2026-12-09 190140" src="https://github.com/user-attachments/assets/8c296366-a7fe-4988-bd4f-7fbbd8a716ca" />
 
-**Insight:** Nearly half of products (45%) come through the two slowest locations, Kolkata (19.4 days) and Chennai (18.7 days). Kolkata takes 33% longer than Delhi, making it the first place to look for lead time improvements.
+**Insight:** Nearly half of products (45%) come through the two slowest locations, Kolkata (19.4 days, assuming that it goes by days) and Chennai (18.7 days). Kolkata takes 33% longer than Delhi, making it the first place to look for lead time improvements.
   
 ## Which Suppliers Fail the Most Inspections?
 - Code

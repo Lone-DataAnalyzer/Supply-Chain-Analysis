@@ -28,7 +28,7 @@ order by avg_lead_time desc;
 <img width="325" height="131" alt="Screenshot 2026-12-09 190140" src="https://github.com/user-attachments/assets/8c296366-a7fe-4988-bd4f-7fbbd8a716ca" />
 
 ## Which Suppliers Fail the Most Inspections?
-- code
+- Code
 ```mysql
 select Supplier_name,
 	count(*) as total_products,
@@ -44,7 +44,7 @@ order by fail_pct desc;
 <img width="507" height="132" alt="Screenshot 2026-12-10 115640" src="https://github.com/user-attachments/assets/d371a637-52c8-4aee-be44-aae3982a5c33" />
 
 ## Which Supplier Has the Highest Defect Rate?
-- code
+- Code
 ```mysql
 select Supplier_name,
 	count(*) as total_products,
@@ -56,4 +56,14 @@ order by avg_defect_rate desc;
 - Result
 <img width="376" height="130" alt="Screenshot 2026-12-10 123944" src="https://github.com/user-attachments/assets/75b5a8c4-51a5-4694-adfd-e41205ba8604" />
 
-
+## Which Product type Generates The Most Revenue?
+- Code
+```mysql
+select distinct(product_type),
+	round(sum(Revenue_generated),0) as total_revenue
+from sc_table
+group by Product_type
+order by total_revenue desc;
+```
+- Result
+<img width="237" height="90" alt="Screenshot 2026-12-11 141133" src="https://github.com/user-attachments/assets/380546d2-fd95-4eb9-8b10-dc949796e881" />

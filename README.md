@@ -27,7 +27,7 @@ order by avg_lead_time desc;
 - Result
 <img width="325" height="131" alt="Screenshot 2026-12-09 190140" src="https://github.com/user-attachments/assets/8c296366-a7fe-4988-bd4f-7fbbd8a716ca" />
 
-**Insight:** Kolkata and Chennai have the longest lead times (19.4 and 18.7 days), both above the 17.1-day average across all locations, and together they handle 45% of the products. Kolkata takes about 5 days (33%) longer than Delhi (14.6 days). The company should look into whether the delay at Kolkata comes from its suppliers or its logistics, and consider moving some volume to faster locations like Delhi or Mumbai.
+**Insight:** Nearly half of products (45%) come through the two slowest locations, Kolkata (19.4 days) and Chennai (18.7 days). Kolkata takes 33% longer than Delhi, making it the first place to look for lead time improvements.
   
 ## Which Suppliers Fail the Most Inspections?
 - Code
@@ -45,7 +45,7 @@ order by fail_pct desc;
 - Result
 <img width="507" height="132" alt="Screenshot 2026-12-10 115640" src="https://github.com/user-attachments/assets/d371a637-52c8-4aee-be44-aae3982a5c33" />
 
-**Insight:**
+**Insight:** Supplier 4 fails the most inspections (66.7%, with no passes), about double the company-wide rate of 36%, and it accounts for a third of all failed products. It's the first supplier to audit
 
 ## Which Supplier Has the Highest Defect Rate?
 - Code
@@ -60,21 +60,22 @@ order by avg_defect_rate desc;
 - Result
 <img width="376" height="130" alt="Screenshot 2026-12-10 123944" src="https://github.com/user-attachments/assets/75b5a8c4-51a5-4694-adfd-e41205ba8604" />
 
-**Insight:**
+**Insight:** Supplier 5 has the highest average defect rate (2.66), nearly 50% above Supplier 1 (1.80). Four of the five suppliers are above the 2.28 company average, so quality issues are widespread.
 
 ## Which Product type Generates The Most Revenue?
 - Code
 ```mysql
-select distinct(product_type),
+select product_type,
+	count(*) as total_product,
 	round(sum(Revenue_generated),0) as total_revenue
 from sc_table
 group by Product_type
 order by total_revenue desc;
 ```
 - Result
-<img width="237" height="90" alt="Screenshot 2026-12-11 141133" src="https://github.com/user-attachments/assets/380546d2-fd95-4eb9-8b10-dc949796e881" />
+<img width="343" height="93" alt="Screenshot 2026-12-11 153157" src="https://github.com/user-attachments/assets/fb5e9f19-560a-41ad-b41c-3083ab8a6688" />
 
-**Insight:**
+**Insight:** kincare generates the most revenue at $241,628, about 42% of the $577,605 total and roughly 50% more than cosmetics ($161,521). Part of that comes from range: skincare has the most products (40 of 100). Cosmetics has the fewest products (26) but the highest revenue per product (about $6,200 vs. $6,000 for skincare and $5,100 for haircare), so growing the cosmetics range may be worth testing.
 
 ## Which Transportation mode is Fast & Cheap vs Slow & Expensive?
 - Code
@@ -96,4 +97,4 @@ order by avg_ship_time desc;
 - Result
 <img width="627" height="110" alt="Screenshot 2026-12-11 150436" src="https://github.com/user-attachments/assets/7422ed5c-fd4f-4bfd-9f0b-f0e7e9eca4c6" />
 
-**Insight:**
+**Insight:** Road is the best-value mode: it's the fastest (4.72 days) and costs less than average ($5.54). Air is both slower (5.12 days) and more expensive ($6.02) than Road, so it gives no advantage on average and its use should be reviewed. Sea is the cheapest ($4.97, about 10% below Road) but the slowest (7.12 days, about 51% longer than Road), which makes it suitable only for non-urgent shipments. Rail is slow and cheap, like Sea.

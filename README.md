@@ -14,7 +14,7 @@ Analyzed supply chain performance across suppliers, products, and locations to i
 
 ## Questions I Want to Answer from the Dataset:
 
-## Which locations have the longest lead times?
+## Which locations have the longest Average lead times?
 - Code
 ```mysql
 select Location,
@@ -27,6 +27,8 @@ order by avg_lead_time desc;
 - Result
 <img width="325" height="131" alt="Screenshot 2026-12-09 190140" src="https://github.com/user-attachments/assets/8c296366-a7fe-4988-bd4f-7fbbd8a716ca" />
 
+**Insight:** Kolkata and Chennai have the longest lead times (19.4 and 18.7 days), both above the 17.1-day average across all locations, and together they handle 45% of the products. Kolkata takes about 5 days (33%) longer than Delhi (14.6 days). The company should look into whether the delay at Kolkata comes from its suppliers or its logistics, and consider moving some volume to faster locations like Delhi or Mumbai.
+  
 ## Which Suppliers Fail the Most Inspections?
 - Code
 ```mysql
@@ -43,6 +45,8 @@ order by fail_pct desc;
 - Result
 <img width="507" height="132" alt="Screenshot 2026-12-10 115640" src="https://github.com/user-attachments/assets/d371a637-52c8-4aee-be44-aae3982a5c33" />
 
+**Insight:**
+
 ## Which Supplier Has the Highest Defect Rate?
 - Code
 ```mysql
@@ -56,6 +60,8 @@ order by avg_defect_rate desc;
 - Result
 <img width="376" height="130" alt="Screenshot 2026-12-10 123944" src="https://github.com/user-attachments/assets/75b5a8c4-51a5-4694-adfd-e41205ba8604" />
 
+**Insight:**
+
 ## Which Product type Generates The Most Revenue?
 - Code
 ```mysql
@@ -67,6 +73,8 @@ order by total_revenue desc;
 ```
 - Result
 <img width="237" height="90" alt="Screenshot 2026-12-11 141133" src="https://github.com/user-attachments/assets/380546d2-fd95-4eb9-8b10-dc949796e881" />
+
+**Insight:**
 
 ## Which Transportation mode is Fast & Cheap vs Slow & Expensive?
 - Code
@@ -87,3 +95,5 @@ order by avg_ship_time desc;
 ```
 - Result
 <img width="627" height="110" alt="Screenshot 2026-12-11 150436" src="https://github.com/user-attachments/assets/7422ed5c-fd4f-4bfd-9f0b-f0e7e9eca4c6" />
+
+**Insight:**

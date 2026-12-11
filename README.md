@@ -67,3 +67,23 @@ order by total_revenue desc;
 ```
 - Result
 <img width="237" height="90" alt="Screenshot 2026-12-11 141133" src="https://github.com/user-attachments/assets/380546d2-fd95-4eb9-8b10-dc949796e881" />
+
+## Which Transportation mode is Fast & Cheap vs Slow & Expensive?
+- Code
+```mysql
+select Transportation_modes,
+	count(*) as total_products,
+	round(avg(Shipping_costs),2) as avg_ship_cost,
+	round(avg(Shipping_times),2) as avg_ship_time,
+case
+	WHEN AVG(shipping_times) <= 5.75 AND AVG(shipping_costs) <= 5.55 THEN 'fast & cheap'
+	WHEN AVG(shipping_times) <= 5.75 AND AVG(shipping_costs) >  5.55 THEN 'fast & expensive'
+	WHEN AVG(shipping_times) >  5.75 AND AVG(shipping_costs) <= 5.55 THEN 'slow & cheap'
+	ELSE 'slow & expensive'
+    END AS time_cost_tier
+from sc_table
+group by transportation_modes
+order by avg_ship_time desc;
+```
+- Result
+<img width="627" height="110" alt="Screenshot 2026-12-11 150436" src="https://github.com/user-attachments/assets/7422ed5c-fd4f-4bfd-9f0b-f0e7e9eca4c6" />

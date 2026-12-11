@@ -98,3 +98,21 @@ order by avg_ship_time desc;
 <img width="627" height="110" alt="Screenshot 2026-12-11 150436" src="https://github.com/user-attachments/assets/7422ed5c-fd4f-4bfd-9f0b-f0e7e9eca4c6" />
 
 **Insight:** Road is the best-value mode: it's the fastest (4.72 days) and costs less than average ($5.54). Air is both slower (5.12 days) and more expensive ($6.02) than Road, so it gives no advantage on average and its use should be reviewed. Sea is the cheapest ($4.97, about 10% below Road) but the slowest (7.12 days, about 51% longer than Road), which makes it suitable only for non-urgent shipments. Rail is slow and cheap, like Sea.
+
+## Key Findings
+- **Skincare is the top revenue earner:** $241,628, about 42% of the $577,605 total, with the most products (40 of 100).
+- **Road is the best-value shipping mode:** the fastest (4.72 days) and below the average cost ($5.54). Air is both slower (5.12 days) and more expensive ($6.02). Sea is the cheapest ($4.97) but the slowest (7.12 days).
+- **Supplier 4 has the worst inspection record:** 12 of its 18 products failed and none passed, a 66.7% fail rate vs. 36% company-wide. Its haircare line is also flagged high cost and high risk.
+- **Quality issues are widespread:** four of five suppliers have above-average defect rates. Supplier 5 is highest (2.66) and Supplier 1 lowest (1.80), against a 2.28 average.
+- **Kolkata has the longest lead times (19.4 days),** about 5 days longer than Delhi (14.6), and handles the most products (25).
+- **41 of 100 products are still pending inspection,** so quality results are incomplete.
+
+## Recommendations
+1. **Audit Supplier 4 first.** It appears in both the inspection and cost/defect analysis as the biggest concern.
+2. **Default to Road shipping.** Review Air spending, since it costs more without being faster on average, and use Sea only for non-urgent orders.
+3. **Investigate lead times in Kolkata and Chennai** to find out whether suppliers or logistics cause the delay.
+4. **Finish the pending inspections** before making final supplier decisions.
+5. **Prioritize skincare** in supply planning and test whether expanding cosmetics is worthwhile, since it earns the most revenue per product.
+
+## Conclusion
+This analysis of 100 products shows that the biggest supply chain risks come from a few suppliers and shipping choices, not from the product mix. Fixing Supplier 4 and defaulting to Road shipping would address the clearest problems.

@@ -1,1 +1,44 @@
+select Location,
+	round(avg(Lead_time),2) as avg_lead_time,
+    count(*) as total_products
+from sc_table
+group by Location
+order by avg_lead_time desc;
 
+select Supplier_name,
+	count(*) as total_products,
+    sum(case when Inspection_results = 'Fail' then 1 else 0 end) as 'failed',
+    sum(case when Inspection_results = 'Pass' then 1 else 0 end) as 'passed',
+    sum(case when Inspection_results = 'Pending' then 1 else 0 end) as 'pending',
+    round(100 * sum(case when Inspection_results = 'Fail' then 1 else 0 end)/count(*),1) as 'fail_pct'
+from sc_table
+group by Supplier_name
+order by fail_pct desc;
+
+select Supplier_name,
+	count(*) as total_products,
+	Round(avg(Defect_rates),2) as avg_defect_rate
+from sc_table
+group by Supplier_name
+order by avg_defect_rate desc;
+
+select product_type,
+	count(*) as total_product,
+	round(sum(Revenue_generated),0) as total_revenue
+from sc_table
+group by Product_type
+order by total_revenue desc;
+
+select Transportation_modes,
+	count(*) as total_products,
+	round(avg(Shipping_costs),2) as avg_ship_cost,
+	round(avg(Shipping_times),2) as avg_ship_time,
+case
+	WHEN AVG(shipping_times) <= 5.75 AND AVG(shipping_costs) <= 5.55 THEN 'fast & cheap'
+	WHEN AVG(shipping_times) <= 5.75 AND AVG(shipping_costs) >  5.55 THEN 'fast & expensive'
+	WHEN AVG(shipping_times) >  5.75 AND AVG(shipping_costs) <= 5.55 THEN 'slow & cheap'
+	ELSE 'slow & expensive'
+    END AS time_cost_tier
+from sc_table
+group by transportation_modes
+order by avg_ship_time desc;

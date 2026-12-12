@@ -28,7 +28,9 @@ order by avg_lead_time desc;
 <img width="325" height="131" alt="Screenshot 2026-12-09 190140" src="https://github.com/user-attachments/assets/8c296366-a7fe-4988-bd4f-7fbbd8a716ca" />
 
 **Insight:** Nearly half of products (45%) come through the two slowest locations, Kolkata (19.4 days, assuming that it goes by days) and Chennai (18.7 days). Kolkata takes 33% longer than Delhi, making it the first place to look for lead time improvements.
-  
+
+**Note:** Lead times are assumed to be in days; the dataset doesn't define the unit.
+
 ## Which Suppliers Fail the Most Inspections?
 - Code
 ```mysql
@@ -45,7 +47,7 @@ order by fail_pct desc;
 - Result
 <img width="507" height="132" alt="Screenshot 2026-12-10 115640" src="https://github.com/user-attachments/assets/d371a637-52c8-4aee-be44-aae3982a5c33" />
 
-**Insight:** Supplier 4 fails the most inspections (66.7%, with no passes), about double the company-wide rate of 36%, and it accounts for a third of all failed products. It's the first supplier to audit
+**Insight:** Supplier 4 fails the most inspections (66.7%, with no passes), about double the company-wide rate of 36%, and it accounts for a third of all failed products. It's the first supplier to audit.
 
 ## Which Supplier Has the Highest Defect Rate?
 - Code
@@ -62,7 +64,7 @@ order by avg_defect_rate desc;
 
 **Insight:** Supplier 5 has the highest average defect rate (2.66), nearly 50% above Supplier 1 (1.80). Four of the five suppliers are above the 2.28 company average, so quality issues are widespread.
 
-## Which Product type Generates The Most Revenue?
+## Which Product Type generates the Most Revenue?
 - Code
 ```mysql
 select product_type,
@@ -75,7 +77,7 @@ order by total_revenue desc;
 - Result
 <img width="343" height="93" alt="Screenshot 2026-12-11 153157" src="https://github.com/user-attachments/assets/fb5e9f19-560a-41ad-b41c-3083ab8a6688" />
 
-**Insight:** kincare generates the most revenue at $241,628, about 42% of the $577,605 total and roughly 50% more than cosmetics ($161,521). Part of that comes from range: skincare has the most products (40 of 100). Cosmetics has the fewest products (26) but the highest revenue per product (about $6,200 vs. $6,000 for skincare and $5,100 for haircare), so growing the cosmetics range may be worth testing.
+**Insight:** Skincare generates the most revenue at $241,628, about 42% of the $577,605 total and roughly 50% more than cosmetics ($161,521). Part of that comes from range: skincare has the most products (40 of 100). Cosmetics has the fewest products (26) but the highest revenue per product (about $6,200 vs. $6,000 for skincare and $5,100 for haircare), so growing the cosmetics range may be worth testing.
 
 ## Which Transportation mode is Fast & Cheap vs Slow & Expensive?
 - Code
